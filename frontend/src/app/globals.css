@@ -1,0 +1,155 @@
+/* Global CSS Styles - Tailwind এবং custom styles */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar স্টাইল */
+@layer utilities {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-gray-800;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 dark:bg-gray-600 rounded-full;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500 dark:bg-gray-500;
+  }
+}
+
+/* Line clamp utility - multiple lines truncate করার জন্য */
+@layer utilities {
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* Rich Text Editor Content এর স্টাইল */
+.prose-content {
+  @apply text-gray-800 dark:text-gray-200 leading-relaxed;
+}
+
+.prose-content h1 {
+  @apply text-3xl font-bold mb-4 mt-6 text-gray-900 dark:text-white;
+}
+
+.prose-content h2 {
+  @apply text-2xl font-bold mb-3 mt-5 text-gray-900 dark:text-white;
+}
+
+.prose-content h3 {
+  @apply text-xl font-bold mb-2 mt-4 text-gray-900 dark:text-white;
+}
+
+.prose-content p {
+  @apply mb-4;
+}
+
+.prose-content a {
+  @apply text-primary-600 dark:text-primary-400 hover:underline;
+}
+
+.prose-content ul, .prose-content ol {
+  @apply mb-4 ml-6;
+}
+
+.prose-content ul {
+  @apply list-disc;
+}
+
+.prose-content ol {
+  @apply list-decimal;
+}
+
+.prose-content li {
+  @apply mb-2;
+}
+
+.prose-content blockquote {
+  @apply border-l-4 border-primary-500 pl-4 italic my-4 text-gray-700 dark:text-gray-300;
+}
+
+.prose-content code {
+  @apply bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-sm font-mono;
+}
+
+.prose-content pre {
+  @apply bg-gray-100 dark:bg-gray-800 p-4 rounded-lg overflow-x-auto mb-4;
+}
+
+.prose-content img {
+  @apply rounded-lg my-4 max-w-full h-auto;
+}
+
+.prose-content table {
+  @apply w-full border-collapse mb-4;
+}
+
+.prose-content th, .prose-content td {
+  @apply border border-gray-300 dark:border-gray-700 px-4 py-2;
+}
+
+.prose-content th {
+  @apply bg-gray-100 dark:bg-gray-800 font-semibold;
+}
+
+/* Loading Spinner */
+.spinner {
+  border: 4px solid rgba(0, 0, 0, 0.1);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border-left-color: #0ea5e9;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth Transitions */
+* {
+  @apply transition-colors duration-200;
+}
+
+/* Focus Styles */
+button:focus, 
+input:focus, 
+textarea:focus, 
+select:focus {
+  @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+}
+
+/* Container Max Width */
+.container {
+  @apply max-w-7xl;
+}
